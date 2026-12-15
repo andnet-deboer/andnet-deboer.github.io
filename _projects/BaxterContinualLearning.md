@@ -195,34 +195,36 @@ On the robot, I first used a deliberately simple task as a benchmark for continu
 
 ## Results
 
-Each update improves a task the policy already attempts, and the question in each is whether the earlier behavior survives. The last experiment, Brush Set B, tests whether one correction round adapts the sweep to a tool it never saw.
+Continual updates were tested on two more difficult bimanual tasks, stacking crates and sweeping. In each, the policy ran until it failed, the operator corrected it, and the next round trained on those corrections. For stacking, the operator's share of control fell from 65% to 12% over three rounds. For sweeping, one round raised success from 1 to 6 out of 10, and a second took a new brush and dustpan from 1 to 7 while keeping the original.
 
-### Moving the Crate
+### Stacking Crates
+{: style="border-bottom:1px solid #d0d0d0;padding-bottom:0.6rem;"}
 
-<div style="display:flex;flex-wrap:wrap;gap:2rem;align-items:center;margin:1.5rem 0 2rem;">
-<div style="flex:1 1 320px;min-width:0;" markdown="1">
+<style>.textvid{display:flex;flex-wrap:wrap;gap:2.5rem;align-items:center;margin:0;}.textvid>.tv-text{flex:1 1 300px;min-width:0;}.textvid>.tv-text>p:last-child{margin-bottom:0;}.textvid>.tv-col{flex:1 1 420px;max-width:480px;min-width:0;display:flex;justify-content:center;padding-left:1.5rem;box-sizing:border-box;}.tv-vid{flex:0 0 auto;width:75%;aspect-ratio:330/176;position:relative;}.tv-vid>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;margin:0;}</style>
+<div class="textvid">
+<div class="tv-text" markdown="1">
 
-**Task.** Baxter moves a stack of plastic crates with both arms: it grabs a crate, lifts it, carries it and sets it down on the other stack, then does the same with the second crate. The crates are large, rigid and need both grippers at once.
+Baxter stacks two crates bimanually. Grasping one rigid crate with both grippers closes a kinematic chain, so relative pose error between the arms creates internal forces, which Baxter's series elastic actuators absorb compliantly. Each placement then requires precise alignment for a peg-in-slot insertion.
 
 </div>
-<img src="/assets/images/projects/bringbackbaxter/figures/crate.webp" alt="Two black plastic crates, stacked." style="flex:0 1 300px;max-width:300px;width:100%;height:auto;display:block;margin:0;border:none;box-shadow:none;" loading="lazy">
+<div class="tv-col"><div class="tv-vid"><video src="/assets/images/projects/bringbackbaxter/crate_closeup.mp4?v=4" poster="/assets/images/projects/bringbackbaxter/crate_closeup.jpg?v=4" autoplay loop muted playsinline preload="metadata" aria-label="Side view of Baxter lowering a crate onto the stack so its pegs line up."></video></div></div>
 </div>
 
 <!-- TODO: Pepsi box clip, demos/corrections used, success rate. -->
 
-<div style="margin:2.5rem 0 1rem;padding-top:0.6rem;border-top:1px solid #d0d0d0;font-size:1.1rem;font-weight:600;color:#111;">Corrections</div>
+<div style="margin:0.75rem 0 0.25rem;font-size:1.1rem;font-weight:600;color:#111;">Corrections</div>
 
-<div style="display:flex;flex-wrap:wrap;gap:2.5rem;align-items:flex-start;margin:1rem 0 2rem;">
+<div style="display:flex;flex-wrap:wrap;gap:2.5rem;align-items:flex-start;margin:0 0 2rem;">
 <div style="flex:1 1 300px;min-width:0;" markdown="1">
 
-This round 2 episode is typical. The policy starts on its own, and early on a person takes the arm for about seven seconds before letting go. The policy finishes the rest.
+In this round 2 episode, the policy starts on its own, the operator takes over early for about seven seconds, and the policy finishes the rest. This is repeated across multiple rounds.
 
 <div class="ix-player" id="crate-player" data-default="2/1"><video muted playsinline loop preload="metadata" poster="/assets/images/projects/bringbackbaxter/crate-player-poster.jpg" aria-label="Overhead camera of the selected crate episode."></video><span class="ix-player-tag">policy</span></div>
 <div class="ix-player-bar"><span class="ix-player-cap">Round 2<span class="ix-sep"></span>Episode 1</span><button type="button" class="ix-step ix-prev" aria-label="Previous episode"></button><button type="button" class="ix-step ix-next" aria-label="Next episode"></button><button type="button" class="ix-speed" data-rate="1" aria-pressed="false" aria-label="Real speed">1&times;</button><button type="button" class="ix-speed" data-rate="2" aria-pressed="true" aria-label="Twice real speed">2&times;</button></div>
 
-Round 1 had 20 corrected episodes and each later round had 10, and every round trained on the corrections from the one before. The share a person had to drive fell from 65% in round 1 to 12% in round 3, and stayed there in round 4. The interventions also came later in the task: the policy got through about one of the eight steps on its own in round 1, and about six by round 4.
+Round 1 had 20 corrected episodes and each later round had 10, each trained on the corrections from the round before. The operator's share of control fell from 65% in round 1 to 12% in round 3 and stayed there in round 4. Interventions also moved later in the task. The policy completed about one of the eight steps on its own in round 1, and about six by round 4.
 
-The timeline shows who drove each moment of every episode: grey is the policy, red is a person. It measures control, not task success. Click a row to play that episode from that point.
+The timeline shows who controlled the arms at each moment of every episode, grey for the policy and red for the operator. It measures control, not task success. Click a row to play that episode from that point.
 
 </div>
 <div style="flex:1 1 420px;max-width:480px;min-width:0;">
@@ -243,6 +245,7 @@ In this round 4 run the policy moves the crate on its own: both arms lift it tog
 </div>
 
 ### Sweeping
+{: style="border-bottom:1px solid #d0d0d0;padding-bottom:0.6rem;"}
 
 The sweeping task is to brush the cubes into the dustpan and empty the pan into the bin. The base policy got the cubes into the pan in 2 of 10 trials and finished once. After one round of corrections it got them into the pan every time and finished 6 of 10.
 
@@ -257,7 +260,7 @@ The sweeping task is to brush the cubes into the dustpan and empty the pan into 
 </figure>
 </div>
 
-#### <span style="display:inline-block;border-bottom:2px solid currentColor;padding-bottom:0.2rem;">Adapting to Brush Set B</span>
+#### Adapting to Brush Set B
 
 <div style="display:flex;flex-wrap:wrap;gap:2rem;align-items:center;margin:1rem 0 1.5rem;">
 <div style="flex:1 1 280px;min-width:0;" markdown="1">
@@ -319,7 +322,7 @@ Real trash is the next test. The round 2 policy got trash into the pan once in 1
 
 ## Limitations and Future Work
 
-Each condition was evaluated with a limited number of trials, so small differences may not hold up. Next, I plan to try more tasks and to run the same method on Sawyer.
+Each condition was evaluated with a limited number of trials, so the results need to be confirmed with more trials. A more thorough evaluation of replay mixtures on real robot rollouts is also needed, and the method should be tested on more tasks. Next, I aim to reproduce these results on Sawyer.
 
 ## References
 
@@ -460,6 +463,12 @@ Each condition was evaluated with a limited number of trials, so small differenc
       if (v.paused && !main.paused) v.play().catch(() => {});
     }));
   }
+  // Clicking any other looping video pauses or resumes it.
+  document.querySelectorAll('.project-content video').forEach((v) => {
+    if (v.controls || v.classList.contains('zoomvid') || v.closest('.zoom, .ix-player') || /crate_r4\//.test(v.src)) return;
+    v.style.cursor = 'pointer';
+    v.addEventListener('click', () => { if (v.paused) v.play().catch(() => {}); else v.pause(); });
+  });
   document.querySelectorAll('.cupchart, .stepchart, .sweepbars').forEach((c) => {
     new IntersectionObserver(([e], ob) => { if (e.isIntersecting) { c.classList.add('play'); ob.disconnect(); } }, { threshold: 0.5 }).observe(c);
   });

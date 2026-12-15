@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 146" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="miter">
+<path d="M34 32 L38 16 L44 16 L48 32"/>
+<path d="M57 32 L61 16 L67 16 L71 32"/>
+<path d="M80 32 L84 16 L90 16 L94 32"/>
+<path d="M103 32 L107 16 L113 16 L117 32"/>
+<path d="M126 32 L130 16 L136 16 L140 32"/>
+<path d="M149 32 L153 16 L159 16 L163 32"/>
+<path d="M172 32 L176 16 L182 16 L186 32"/>
+<path d="M195 32 L199 16 L205 16 L209 32"/>
+<path d="M218 32 L222 16 L228 16 L232 32"/>
+<path d="M20 32 L240 32 L234 84 L26 84 Z"/>
+<line x1="20" y1="41" x2="240" y2="41"/>
+<rect x="34" y="49" width="30" height="9"/>
+<rect x="196" y="49" width="30" height="9"/>
+<rect x="78" y="50" width="9" height="24" stroke-width="1.1"/>
+<rect x="94" y="50" width="9" height="24" stroke-width="1.1"/>
+<rect x="110" y="50" width="9" height="24" stroke-width="1.1"/>
+<rect x="126" y="50" width="9" height="24" stroke-width="1.1"/>
+<rect x="142" y="50" width="9" height="24" stroke-width="1.1"/>
+<rect x="158" y="50" width="9" height="24" stroke-width="1.1"/>
+<rect x="174" y="50" width="9" height="24" stroke-width="1.1"/>
+<path d="M20 88 L240 88 L234 140 L26 140 Z"/>
+<line x1="20" y1="97" x2="240" y2="97"/>
+<rect x="34" y="105" width="30" height="9"/>
+<rect x="196" y="105" width="30" height="9"/>
+<rect x="78" y="106" width="9" height="24" stroke-width="1.1"/>
+<rect x="94" y="106" width="9" height="24" stroke-width="1.1"/>
+<rect x="110" y="106" width="9" height="24" stroke-width="1.1"/>
+<rect x="126" y="106" width="9" height="24" stroke-width="1.1"/>
+<rect x="142" y="106" width="9" height="24" stroke-width="1.1"/>
+<rect x="158" y="106" width="9" height="24" stroke-width="1.1"/>
+<rect x="174" y="106" width="9" height="24" stroke-width="1.1"/>
+</svg>
