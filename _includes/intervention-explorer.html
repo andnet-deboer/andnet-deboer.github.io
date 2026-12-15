@@ -1,0 +1,205 @@
+{%- comment -%}
+Interactive version of the per-episode intervention timeline: one bar per episode, grey while the policy drives and
+red while a person does, grouped by round. Clicking a bar plays that episode in the player named by include.player
+(an element on the page) from the clicked point; the bar then works as the seek bar, with a playhead. The player
+shows the overhead camera cropped out of the recap video, with a red frame and "human" tag while the playback time
+is inside one of the episode's spans.
+Player markup: <div class="ix-player" id="ID" data-default="ROUND/INDEX"><video muted playsinline loop
+preload="metadata"></video><span class="ix-player-tag">policy</span></div>
+followed by <div class="ix-player-bar"><span class="ix-player-cap"></span><button class="ix-speed" data-rate="1">,
+<button class="ix-speed" data-rate="2" aria-pressed="true"></div>. Data: _data/<include.data>.json, a list of {round, index, seconds, outcome, video, spans:[[start_s, end_s]]},
+read off the driver strips recap burned into each episode video. Only the episode in the player loads.
+Right of each round, one vertical bar: the share of that round's time under policy control (grey) and human
+intervention (red), with the policy percentage. Each round shows its first `show` episodes (default 3) and a toggle
+for the rest. Optional aside/aside_alt: an image stacked above the timeline.
+Usage: {% include intervention-explorer.html data="movecrate_interventions" videos="/assets/.../movecrate/" fallback="/assets/.../timeline.png" %}
+{%- endcomment -%}
+{%- assign episodes = site.data[include.data] -%}
+<div class="ix-wrap">
+{%- if include.aside %}
+  <img class="ix-aside" src="{{ include.aside }}" alt="{{ include.aside_alt }}">
+{%- endif %}
+<figure class="ix" data-videos="{{ include.videos }}" data-available="{{ include.available }}" data-show="{{ include.show | default: 3 }}" data-player="{{ include.player }}">
+  <figcaption class="ix-head">
+    <span class="ix-legend"><i class="ix-key"></i>policy control <i class="ix-key ix-key-human"></i>human intervention</span>
+  </figcaption>
+  <div class="ix-plot" role="list"></div>
+  <div class="ix-axis" aria-hidden="true"><span style="left:0%">0</span><span style="left:20%">20</span><span style="left:40%">40</span><span style="left:60%">60</span><span style="left:80%">80</span><span style="left:100%">100</span></div>
+  <div class="ix-axis-label">episode progress (%)</div>
+  {%- if include.fallback %}
+  <noscript><img src="{{ include.fallback }}" alt="Policy control and human intervention per episode, rounds 1 to 4."></noscript>
+  {%- endif %}
+  <script type="application/json" class="ix-data">{{ episodes | jsonify }}</script>
+</figure>
+</div>
+
+
+<style>
+/* Paper-figure look: Computer Modern (Latin Modern Roman), thin black lines, red only for human intervention. */
+@font-face { font-family: "LM Roman 10"; src: url("/assets/fonts/lmroman10-regular.otf") format("opentype"); font-display: swap; }
+@font-face { font-family: "LM Roman 10"; font-weight: bold; src: url("/assets/fonts/lmroman10-bold.otf") format("opentype"); font-display: swap; }
+@font-face { font-family: "LM Roman 10"; font-style: italic; src: url("/assets/fonts/lmroman10-italic.otf") format("opentype"); font-display: swap; }
+.ix, .ix-player { --ix-policy: #cdcdcd; --ix-human: #a0141e; font-family: "LM Roman 10", "Latin Modern Roman", "CMU Serif", serif; color: #000; }
+.ix-wrap { display: flex; flex-direction: column; align-items: stretch; gap: 1.5rem; margin: 0 auto; max-width: 480px; }
+.ix-aside { width: 100%; max-width: 380px; height: auto; display: block; margin: 0 auto !important; border: 0 !important; box-shadow: none !important; }
+.ix { margin: 0; font-size: 15px; }
+.ix-head { display: flex; flex-direction: column; gap: .2rem; margin: 0 0 .6rem 84px; }
+.ix-head .ix-key:first-child { margin-left: 0; }
+.ix-key { display: inline-block; width: 11px; height: 11px; background: var(--ix-policy); margin: 0 .35rem 0 .9rem; vertical-align: -1px; }
+.ix-key-human { background: var(--ix-human); }
+.ix-plot { display: grid; grid-template-columns: 84px 1fr 64px; row-gap: 10px; }
+/* Round share: one stacked bar per round (human on top, policy below), the policy percentage beside it. */
+.ix-roundbar { display: flex; align-items: stretch; gap: 5px; padding-left: 10px; }
+.ix-roundbar-bar { width: 20px; display: flex; flex-direction: column; border: 1px solid #000; }
+.ix-roundbar-human { background: var(--ix-human); }
+.ix-roundbar-policy { background: var(--ix-policy); flex: 1; }
+.ix-roundbar-pct { align-self: center; font-size: 14px; }
+.ix-round { align-self: center; text-align: right; padding-right: 10px; font-size: 15px; line-height: 1.25; }
+.ix-rows { display: flex; flex-direction: column; gap: 2px; }
+.ix-row { position: relative; height: 10px; background: var(--ix-policy); border: 0; padding: 0; margin: 0; width: 100%; display: block; border-radius: 0; }
+.ix-row[data-video] { cursor: pointer; }
+.ix-row[data-video]:hover, .ix-row[data-video]:focus-visible { outline: 1px solid #000; outline-offset: 1px; z-index: 1; }
+.ix-row:not([data-video]) { cursor: default; }
+.ix-row[hidden] { display: none; }
+/* Expand toggle: a thin chevron centred under the round's rows, pointing up once open. */
+.ix-more { align-self: center; width: 28px; height: 14px; border: 0; background: none; padding: 0; margin: 0; cursor: pointer; position: relative; }
+.ix-more::before { content: ""; position: absolute; left: 50%; top: 2px; width: 7px; height: 7px; border-right: 1.5px solid #666; border-bottom: 1.5px solid #666; transform: translateX(-50%) rotate(45deg); transition: transform .15s; }
+.ix-more:hover::before { border-color: #000; }
+.ix-more[aria-expanded="true"]::before { top: 6px; transform: translateX(-50%) rotate(-135deg); }
+.ix-span { position: absolute; top: 0; bottom: 0; background: var(--ix-human); }
+.ix-axis { position: relative; height: 22px; margin: 8px 64px 0 84px; border-top: 1px solid #000; font-size: 15px; }
+.ix-axis span { position: absolute; top: 4px; transform: translateX(-50%); }
+.ix-axis span::before { content: ""; position: absolute; top: -8px; left: 50%; height: 4px; border-left: 1px solid #000; }
+.ix-axis-label { margin: 4px 64px 0 84px; text-align: center; font-size: 16px; }
+/* Player: the overhead camera is x 640 to 1351, y 30 to 430 of the 1992 x 490 recap frame; the crop keeps x 644 to
+   1347, y 34 to 426, so the title row's legend and the neighbouring cameras never bleed in at the edges. */
+.ix-player { position: relative; overflow: hidden; aspect-ratio: 703 / 392; background: #000; margin: 0.5rem 0 0; cursor: pointer; container-type: inline-size; }
+.ix-player video { position: absolute; left: -91.607%; top: -8.673%; width: 283.357%; height: 125%; max-width: none; margin: 0 !important; border: 0 !important; }
+/* Frame and tag scale with the player, matching the clip they replace (711 px wide: 10 px frame, 26 px tag). */
+.ix-player.ix-human::after { content: ""; position: absolute; inset: 0; border: calc(10cqw / 7.03) solid var(--ix-human); pointer-events: none; }
+.ix-player-tag { position: absolute; left: calc(18cqw / 7.03); top: calc(16cqw / 7.03); padding: 0 calc(6cqw / 7.03); font: calc(26cqw / 7.03)/1.3 "LM Roman 10", serif; background: var(--ix-policy); color: #000; }
+.ix-player.ix-human .ix-player-tag { background: var(--ix-human); color: #fff; }
+/* Bar under the player: round and episode on the left, speed buttons on the right. */
+.ix-player-bar { display: flex; align-items: center; gap: 4px; border: 1px solid #000; border-top: 0; padding: 4px 4px 4px 8px; margin: 0 0 1rem; font: 15px/1 "LM Roman 10", serif; }
+.ix-player-cap { margin-right: auto; }
+.ix-player-cap .ix-sep { display: inline-block; width: 1px; height: .9em; background: #999; margin: 0 .6em; vertical-align: -.1em; }
+.ix-speed { width: 28px; height: 28px; border: 1px solid #000; background: #fff; color: #000; font: 14px/1 "LM Roman 10", serif; padding: 0; cursor: pointer; border-radius: 0; }
+.ix-speed:hover { background: #f2f2f2; }
+.ix-speed[aria-pressed="true"] { background: #000; color: #fff; }
+.ix-step { width: 22px; height: 28px; border: 0; background: none; padding: 0; cursor: pointer; position: relative; }
+.ix-step::before { content: ""; position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; border-left: 1.5px solid #666; border-bottom: 1.5px solid #666; transform: translate(-30%, -50%) rotate(45deg); }
+.ix-next::before { transform: translate(-70%, -50%) rotate(-135deg); }
+.ix-step:hover::before { border-color: #000; }
+.ix-step:disabled { cursor: default; }
+.ix-step:disabled::before { border-color: #ccc; }
+.ix-next { margin-right: 8px; }
+.ix-row.ix-cur { outline: 1px solid #000; outline-offset: 1px; z-index: 1; }
+.ix-playhead { position: absolute; top: -2px; bottom: -2px; width: 2px; margin-left: -1px; background: #000; pointer-events: none; }
+@media (max-width: 600px) {
+  .ix-plot { grid-template-columns: 56px 1fr 48px; }
+  .ix-head, .ix-axis, .ix-axis-label { margin-left: 56px; margin-right: 48px; }
+}
+</style>
+
+<script>
+(function () {
+  const wrap = document.currentScript.previousElementSibling.previousElementSibling;
+  const fig = wrap.querySelector('.ix');
+  const show = +fig.dataset.show || 3;
+  const eps = JSON.parse(fig.querySelector('.ix-data').textContent);
+  const base = fig.dataset.videos;
+  const available = (fig.dataset.available || '').split(',').filter(Boolean);
+  const hasVideo = (e) => available.length === 0 || available.includes(e.video);
+  const plot = fig.querySelector('.ix-plot');
+  const spans = (e, el) => e.spans.forEach(([a, b]) => {
+    const s = document.createElement('span');
+    s.className = 'ix-span'; s.style.left = (a / e.seconds * 100) + '%'; s.style.width = ((b - a) / e.seconds * 100) + '%';
+    s.dataset.start = a; el.appendChild(s);
+  });
+  const human = (e) => Math.round(e.spans.reduce((t, [a, b]) => t + b - a, 0) / e.seconds * 100);
+  const label = (e, k) => `Round ${e.round} | Episode ${k}`;
+
+  const rounds = [...new Set(eps.map((e) => e.round))];
+  const rowOf = new Map();
+  rounds.forEach((r) => {
+    const mine = eps.filter((e) => e.round === r);
+    const lab = document.createElement('div');
+    lab.className = 'ix-round'; lab.innerHTML = `round ${r}<br>(<i>n</i> = ${mine.length})`;
+    const rows = document.createElement('div'); rows.className = 'ix-rows';
+    mine.forEach((e, i) => {
+      const row = document.createElement('button');
+      row.type = 'button'; row.className = 'ix-row'; row.setAttribute('role', 'listitem');
+      const k = i + 1, info = `${label(e, k)}: ${e.spans.length} interventions, ${human(e)}% human`;
+      row.setAttribute('aria-label', info); row.title = info;
+      if (hasVideo(e)) { row.dataset.video = ''; rowOf.set(e, [row, k]); row.addEventListener('click', (ev) => load(e, (ev.clientX - row.getBoundingClientRect().left) / row.clientWidth * e.seconds)); }
+      else { row.tabIndex = -1; }
+      if (i >= show) row.hidden = true;
+      spans(e, row); rows.appendChild(row);
+    });
+    if (mine.length > show) {
+      const more = document.createElement('button');
+      more.type = 'button'; more.className = 'ix-more'; const rest = mine.length - show;
+      const text = (open) => (open ? `Hide ${rest} episodes` : `Show ${rest} more episodes`);
+      more.setAttribute('aria-label', text(false)); more.title = text(false); more.setAttribute('aria-expanded', 'false');
+      more.addEventListener('click', () => {
+        const open = more.getAttribute('aria-expanded') !== 'true';
+        rows.querySelectorAll('.ix-row').forEach((r, j) => { if (j >= show) r.hidden = !open; });
+        more.setAttribute('aria-expanded', String(open)); more.setAttribute('aria-label', text(open)); more.title = text(open);
+      });
+      rows.appendChild(more);
+    }
+    const total = mine.reduce((t, e) => t + e.seconds, 0);
+    const hum = mine.reduce((t, e) => t + e.spans.reduce((u, [a, b]) => u + b - a, 0), 0) / total * 100;
+    const bar = document.createElement('div'); bar.className = 'ix-roundbar';
+    const tip = `Round ${r}: policy ${Math.round(100 - hum)}%, human ${Math.round(hum)}% of the time`;
+    bar.title = tip; bar.setAttribute('aria-label', tip); bar.setAttribute('role', 'img');
+    bar.innerHTML = `<div class="ix-roundbar-bar"><div class="ix-roundbar-human" style="height:${hum}%"></div><div class="ix-roundbar-policy"></div></div><span class="ix-roundbar-pct">${Math.round(100 - hum)}%</span>`;
+    if (mine.length > show) bar.style.paddingBottom = '16px';  // stop level with the last row, above the chevron
+    plot.append(lab, rows, bar);
+  });
+
+  const player = document.getElementById(fig.dataset.player);
+  if (!player) return;
+  const video = player.querySelector('video'), tag = player.querySelector('.ix-player-tag');
+  const bar = player.nextElementSibling, cap = bar.querySelector('.ix-player-cap'), speeds = bar.querySelectorAll('.ix-speed[data-rate]');
+  const head = document.createElement('span'); head.className = 'ix-playhead';
+  let cur = null, rate = 2, held = false;
+  const caption = () => {
+    if (cur) cap.innerHTML = `Round ${cur.round}<span class="ix-sep"></span>Episode ${rowOf.get(cur)[1]}`;
+  };
+  function load(e, t) {
+    if (cur !== e) {
+      if (cur) rowOf.get(cur)[0].classList.remove('ix-cur');
+      cur = e; const [row] = rowOf.get(e); row.classList.add('ix-cur'); row.appendChild(head);
+      video.src = base + e.video; caption();
+      const n = [...rowOf.keys()].indexOf(e); bar.querySelector('.ix-prev').disabled = n === 0; bar.querySelector('.ix-next').disabled = n === rowOf.size - 1;
+    }
+    const go = () => { video.currentTime = Math.max(0, t); video.playbackRate = rate; held = false; video.play().catch(() => {}); };
+    if (video.readyState >= 1) go(); else video.addEventListener('loadedmetadata', go, { once: true });
+  }
+  video.addEventListener('timeupdate', () => {
+    if (!cur) return;
+    const t = video.currentTime, h = cur.spans.some(([a, b]) => t >= a && t < b);
+    player.classList.toggle('ix-human', h); tag.textContent = h ? 'human' : 'policy';
+    head.style.left = Math.min(100, t / cur.seconds * 100) + '%';
+  });
+  const order = [...rowOf.keys()], prev = bar.querySelector('.ix-prev'), next = bar.querySelector('.ix-next');
+  const step = (d) => { const n = order.indexOf(cur) + d; if (order[n]) load(order[n], 0); };
+  prev.addEventListener('click', () => step(-1)); next.addEventListener('click', () => step(1));
+  speeds.forEach((b) => b.addEventListener('click', () => {
+    rate = +b.dataset.rate; video.playbackRate = rate;
+    speeds.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+  }));
+  // held: paused by the reader, so it stays paused when it scrolls back into view.
+  player.addEventListener('click', () => {
+    held = !video.paused; if (held) video.pause(); else video.play().catch(() => {});
+  });
+  // Browsers pause muted videos started off screen; play while visible instead.
+  new IntersectionObserver(([en]) => {
+    if (en.isIntersecting && !held) video.play().catch(() => {}); else if (!en.isIntersecting) video.pause();
+  }, { threshold: 0.3 }).observe(player);
+  const [r0, i0] = (player.dataset.default || '').split('/').map(Number);
+  const e0 = eps.filter((e) => e.round === r0)[i0 - 1];
+  if (e0 && rowOf.has(e0)) load(e0, 0);
+})();
+</script>

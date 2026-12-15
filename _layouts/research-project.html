@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+{% include head.html %}
+<body>
+  {% include navigation.html %}
+  <a class="research-skip" href="#research-content">Skip to content</a>
+
+  <main id="top" class="main-content project-page research-main">
+    <header class="project-container project-header">
+      <h1 class="project-title">{{ page.title }}</h1>
+      {% if page.subtitle %}
+      <p class="project-subtitle">{{ page.subtitle }}</p>
+      {% endif %}
+      {% if page.contributors %}
+      <p class="project-contributors">
+        {% for contributor in page.contributors %}
+          {% if contributor.url %}
+            <a href="{{ contributor.url }}" target="_blank">{{ contributor.name }}</a>{% unless forloop.last %}, {% endunless %}
+          {% else %}
+            {{ contributor.name }}{% unless forloop.last %}, {% endunless %}
+          {% endif %}
+        {% endfor %}
+      </p>
+      {% endif %}
+      {% if page.affiliation %}
+      <p class="project-affiliation">{{ page.affiliation }}</p>
+      {% endif %}
+      {% include project-resources.html %}
+      {% if page.tags %}
+      <div class="project-tags">
+        {% for tag in page.tags %}
+          <span class="tag">{{ tag }}</span>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </header>
+
+    <div class="project-container research-body">
+      {% if page.hero_image %}
+        {% include research-figure.html src=page.hero_image alt=page.hero_alt caption=page.hero_caption eager=true %}
+      {% endif %}
+      <div id="research-content" class="project-content" tabindex="-1">{{ content }}</div>
+    </div>
+  </main>
+  {% include section-rail.html %}
+  {% include footer.html %}
+  <script src="{{ '/assets/js/main.js' | relative_url }}"></script>
+</body>
+</html>

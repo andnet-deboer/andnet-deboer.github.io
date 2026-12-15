@@ -1,0 +1,21 @@
+{% comment %}
+Reusable figure: pass src for an image, or video (optional poster) for a video.
+Videos show controls; add autoplay=true for a short silent clip that loops on its own.
+With neither, renders a 16:9 placeholder showing description. Options: alt, caption, eager.
+Wrap several includes in <div class="research-media-grid"> for a side-by-side comparison.
+{% endcomment %}
+<figure class="research-figure">
+  {% if include.video %}
+  <video class="research-figure-video" playsinline {% if include.autoplay %}autoplay muted loop preload="auto"{% else %}controls preload="metadata"{% endif %}{% if include.poster %} poster="{{ include.poster | relative_url }}"{% endif %} aria-label="{{ include.alt | default: 'Project video' | escape }}">
+    <source src="{{ include.video | relative_url }}" type="video/mp4">
+    <a href="{{ include.video | relative_url }}">Download the video</a>.
+  </video>
+  {% elsif include.src %}
+  <a class="research-figure-image" href="{{ include.src | relative_url }}" aria-label="View full-size image: {{ include.alt | escape }}">
+    <img src="{{ include.src | relative_url }}" alt="{{ include.alt | escape }}"{% if include.width and include.height %} width="{{ include.width }}" height="{{ include.height }}"{% endif %} {% if include.eager %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">
+  </a>
+  {% else %}
+  <div class="research-placeholder">{{ include.description | default: 'Video to add' | escape }}</div>
+  {% endif %}
+  {% if include.caption %}<figcaption>{{ include.caption | escape }}</figcaption>{% endif %}
+</figure>

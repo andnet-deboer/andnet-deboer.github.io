@@ -1,0 +1,94 @@
+{%- comment -%}
+A quiet section map on the left edge of research pages: one dot per h2 (and a smaller one per h3) of
+#research-content, joined by a thin line. The section being read is a dark dot; the line above it, the part
+already read, is a soft grey that fades out towards the top; sections ahead stay faint. The current section's
+name and the major (h2) section names always show. Until hovered, only the major dots show, evenly spaced, and the
+current subsection's name sits under its section's name; on hover every dot and name shows,
+a click scrolls to the section. Hidden where the page is too narrow to leave room beside the text.
+{%- endcomment -%}
+<nav class="rail" aria-label="Sections" hidden><ol class="rail-list"></ol></nav>
+
+<style>
+/* The rail runs the full height of the window; the dots are spread evenly along it. */
+/* It also fills the empty margin left of the text, so hovering anywhere there shows the names. */
+.rail { position: fixed; left: 0; top: 0; bottom: 0; padding: 84px 0 28px 28px; box-sizing: border-box; width: 200px; z-index: 50; display: flex; }
+.rail[hidden] { display: none; }
+.rail-list { list-style: none; margin: 0; padding: 0; position: relative; display: flex; flex-direction: column; justify-content: space-between; }
+.rail-list::before { content: ""; position: absolute; left: 4px; top: 0; bottom: 0; width: 1px; background: #ececec; }
+.rail-fill { position: absolute; left: 4px; top: 0; width: 1px; height: 0; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(150,150,150,0), rgba(150,150,150,.9)); transition: height .25s; }
+.rail-item { position: relative; height: 22px; display: flex; align-items: center; }
+.rail-item.sub { height: 16px; }
+.rail-link { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #888; font-size: 12px; line-height: 1; }
+.rail-dot { flex: none; width: 9px; height: 9px; border-radius: 50%; background: #fff; border: 1px solid #d4d4d4; transition: background .2s, border-color .2s, transform .2s; }
+.rail-item.sub .rail-dot { width: 5px; height: 5px; margin-left: 2px; }
+.rail-item.past .rail-dot { background: #cfcfcf; border-color: #cfcfcf; }
+.rail-item.current .rail-dot { background: #222; border-color: #222; transform: scale(1.15); }
+.rail-label { white-space: nowrap; opacity: 0; transform: translateX(-4px); transition: opacity .15s, transform .15s; pointer-events: none; background: rgba(255,255,255,.92); padding: 2px 4px; }
+.rail-item.sub .rail-label { font-size: 11px; }
+/* Major sections stay labelled, faintly, so the smaller dots read as grouped under them. */
+.rail-item:not(.sub) .rail-label { opacity: 1; transform: none; color: #b0b0b0; }
+.rail:not(:hover) .rail-item.sub { display: none; }
+.rail-sublabel { position: absolute; left: 25px; top: 17px; white-space: nowrap; font-size: 11px; color: #111; pointer-events: none; }
+.rail:hover .rail-sublabel { display: none; }
+.rail-item.past .rail-label { color: #888; }
+.rail:hover .rail-label { opacity: 1; transform: none; pointer-events: auto; }
+.rail-item.current .rail-label { opacity: 1; transform: none; }
+.rail-item.current .rail-label, .rail-item.parent .rail-label { color: #111; }
+.rail-link:hover .rail-label { color: #000; }
+.rail-link:focus-visible { outline: none; }
+.rail-link:focus-visible .rail-dot { outline: 1px solid #000; outline-offset: 2px; }
+.rail-link:focus-visible .rail-label { opacity: 1; transform: none; }
+@media (max-width: 1180px) { .rail { display: none; } }
+@media (prefers-reduced-motion: reduce) { .rail * { transition: none !important; } }
+</style>
+
+<script>
+(function () {
+  const rail = document.currentScript.previousElementSibling.previousElementSibling;
+  const list = rail.querySelector('.rail-list');
+  const heads = [...document.querySelectorAll('#research-content h2[id], #research-content h3[id]')];
+  if (heads.length < 3) return;
+  const nav = document.querySelector('header.site-header, nav:not(.rail)');
+  const fill = document.createElement('div'); fill.className = 'rail-fill'; list.appendChild(fill);
+  let major = -1;
+  const parentOf = heads.map((h, i) => (h.tagName === 'H2' ? (major = i) : major));
+  const items = heads.map((h) => {
+    const li = document.createElement('li'); li.className = 'rail-item' + (h.tagName === 'H3' ? ' sub' : '');
+    const a = document.createElement('a'); a.className = 'rail-link'; a.href = '#' + h.id;
+    a.innerHTML = '<span class="rail-dot"></span><span class="rail-label"></span>';
+    a.querySelector('.rail-label').textContent = h.textContent.trim();
+    a.addEventListener('click', (ev) => { ev.preventDefault(); h.scrollIntoView({ behavior: 'smooth', block: 'start' }); history.replaceState(null, '', a.href); });
+    if (h.tagName === 'H2') { const sub = document.createElement('span'); sub.className = 'rail-sublabel'; li.appendChild(sub); }
+    li.appendChild(a); list.appendChild(li); return li;
+  });
+  rail.hidden = false;
+  let ticking = false;
+  function update() {
+    ticking = false;
+    const line = window.innerHeight * 0.3;   // a heading counts as reached once it passes 30% down the window
+    let cur = -1;
+    heads.forEach((h, i) => { if (h.getBoundingClientRect().top <= line) cur = i; });
+    const par = cur >= 0 ? parentOf[cur] : -1;
+    items.forEach((li, i) => {
+      li.classList.toggle('current', i === cur); li.classList.toggle('past', i < cur); li.classList.toggle('parent', i === par && i !== cur);
+      const sub = li.querySelector('.rail-sublabel'); if (sub) sub.textContent = i === par && i !== cur ? heads[cur].textContent.trim() : '';
+    });
+    // the line runs to the current dot, or to its section's dot while subsection dots are hidden
+    const shown = cur >= 0 ? (items[cur].offsetParent ? items[cur] : items[par]) : null;
+    const dot = shown ? shown.querySelector('.rail-dot') : null;
+    fill.style.height = dot ? (dot.getBoundingClientRect().top - list.getBoundingClientRect().top) + 'px' : '0';
+    rail.style.opacity = cur < 0 ? '0.6' : '1';
+    // stay below the site header while it is on screen, so its links stay clickable
+    rail.style.top = (nav ? Math.max(0, nav.getBoundingClientRect().bottom) : 0) + 'px';
+  }
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  const content = document.getElementById('research-content');
+  const fit = () => {
+    rail.style.width = Math.max(160, content.getBoundingClientRect().left - 16) + 'px';
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  rail.addEventListener('mouseenter', onScroll); rail.addEventListener('mouseleave', onScroll);
+  addEventListener('resize', () => { fit(); onScroll(); }); fit(); update();
+})();
+</script>

@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  
+  <title>Home - Andnet DeBoer</title>
+  <meta name="description" content="Robotics researcher focused on mobile manipulation, motion planning, and simulation">
+  
+  <!-- Critical CSS - Remove all underlines immediately -->
+  <style>
+    * { text-decoration: none !important; }
+    a, a:hover, a:focus, a:active, a:visited { 
+      text-decoration: none !important;
+      text-decoration-line: none !important;
+      border-bottom: none !important;
+    }
+    nav a, .nav-link, .site-nav a {
+      text-decoration: none !important;
+      text-decoration-line: none !important;
+      border-bottom: none !important;
+    }
+  </style>
+  
+  <!-- Hash scroll handler - loads early to catch navigation -->
+  <script src="/assets/js/hash-scroll.js"></script>
+  
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="/assets/css/main.css">
+  
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="/assets/images/favicon.ico">
+
+  <!-- GoatCounter analytics -->
+  <script data-goatcounter="https://andnetdeboer.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
+
+    <!-- MathJax for LaTeX rendering -->
+  <script>
+  MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']]
+    }
+  };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <header class="site-header">
+  <nav class="site-nav">
+    <div class="nav-container">
+
+      <!-- 1. Left Side: Name and Subtitle (The Logo Group) -->
+      <div class="nav-logo">
+        <a href="/" class="logo-link">
+          <span class="nav-name">Andnet DeBoer</span>
+          <span class="nav-subtitle">
+            <span class="subtitle-degree">M.S. Robotics</span>
+            <span class="subtitle-school-full">Northwestern University</span>
+            <span class="subtitle-school-compact">@Northwestern</span>
+          </span>
+        </a>
+      </div>
+
+      <!-- Right Side: Links and Icons -->
+      <div class="nav-links-and-icons">
+
+        <!-- Resume Link -->
+        <div class="nav-links">
+          <a href="/resume" class="nav-link">Resume</a>
+        </div>
+        
+        <!-- Contact Icons-->
+        <div class="nav-contact-icons">
+          <a href="https://www.linkedin.com/in/andnetdeboer/" target="_blank" rel="noopener noreferrer" class="nav-icon-link" aria-label="LinkedIn">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+            </svg>
+          </a>
+          <a href="https://github.com/andnet-deboer" target="_blank" rel="noopener noreferrer" class="nav-icon-link" aria-label="GitHub">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+  
+  <main class="main-content">
+    <div class="home-page">`
+  
+  <!-- Projects Section -->
+  <section id="projects" class="projects-section">
+    <div class="container">
+      <div class="projects-grid">
+        
+        
+        
+          
+
+<div class="project-card">
+  
+  <a href="/projects/baxter-continual-learning/" class="card-link">
+  <!-- IMAGE FIRST -->
+  <div class="card-image-container">
+    
+      <!-- Standard single view -->
+      
+        <video autoplay loop muted playsinline class="card-gif"
+               style="object-position: center; transform: scale(1);">
+          <source src="/assets/images/projects/bringbackbaxter/continual-card.mp4?v=2" type="video/mp4">
+        </video>
+      
+    
+    
+    <div class="status-banner">Draft</div>
+    
+    
+    <div class="card-overlay">
+      <span class="view-project-text">View Project</span>
+    </div>
+    
+  </div>
+
+  <!-- CONTENT SECOND -->
+  <div class="card-content">
+    <h3 class="card-title">Teaching an Old Dog New Tricks</h3>
+    
+    <p class="card-subtitle">Continual Kinesthetic Teaching with Baxter</p>
+    
+    <div class="card-tags">
+      
+        <span class="tag">ROS 2</span>
+      
+        <span class="tag">Diffusion Policies</span>
+      
+        <span class="tag">Continual Learning</span>
+      
+    </div>
+  </div>
+</a>
+  
+</div>
+
+        
+        
+          
+        
+          
+            
+
+<div class="project-card no-page">
+  
+  <div class="card-link">
+  <!-- IMAGE FIRST -->
+  <div class="card-image-container">
+    
+      <!-- Standard single view -->
+      
+        <img src="/assets/images/projects/sokobanrl/rollout1.gif"
+             alt="RL for Sokoban - PPO and GRPO"
+             class="card-gif"
+             style="object-position: center; transform: scale(1);">
+      
+    
+    
+    
+      
+      <div class="card-overlay card-overlay--dark">
+        <div class="card-overlay-links">
+          
+          <a href="/assets/images/projects/sokobanrl/agent_ai.pdf" class="card-overlay-icon" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">
+            <img src="/assets/images/icons/paper.png" alt="Writeup">
+            <span>Report</span>
+          </a>
+          
+          
+          <a href="https://github.com/andnet-deboer/RAGEN" class="card-overlay-icon" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">
+            <img src="/assets/images/icons/github.png" alt="Code">
+            <span>Code</span>
+          </a>
+          
+        </div>
+      </div>
+      
+    
+  </div>
+
+  <!-- CONTENT SECOND -->
+  <div class="card-content">
+    <h3 class="card-title">RL for Sokoban - PPO and GRPO</h3>
+    
+    <p class="card-subtitle">Agentic Planning for Long Horizon Tasks</p>
+    
+    <div class="card-tags">
+      
+        <span class="tag">Reinforcement Learning</span>
+      
+        <span class="tag">Agentic Reasoning</span>
+      
+    </div>
+  </div>
+</div>
+  
+</div>
+
+          
+        
+          
+            
+
+<div class="project-card">
+  
+  <a href="/projects/VTAM/" class="card-link">
+  <!-- IMAGE FIRST -->
+  <div class="card-image-container">
+    
+      <!-- Standard single view -->
+      
+        <video autoplay loop muted playsinline class="card-gif"
+               style="object-position: center-right; transform: scale(1.0);">
+          <source src="/assets/images/projects/vtam/DemoVideo.mp4" type="video/mp4">
+        </video>
+      
+    
+    
+    
+    <div class="card-overlay">
+      <span class="view-project-text">View Project</span>
+    </div>
+    
+  </div>
+
+  <!-- CONTENT SECOND -->
+  <div class="card-content">
+    <h3 class="card-title">DexUMI: Visuo-Tactile Manipulation</h3>
+    
+    <p class="card-subtitle">Learning from human demonstration</p>
+    
+    <div class="card-tags">
+      
+        <span class="tag">Imitation Learning</span>
+      
+    </div>
+  </div>
+</a>
+  
+</div>
+
+          
+        
+          
+            
+
+<div class="project-card">
+  
+  <a href="/projects/FrankaProject/" class="card-link">
+  <!-- IMAGE FIRST -->
+  <div class="card-image-container">
+    
+      <!-- Standard single view -->
+      
+        <img src="/assets/images/projects/frankaproject/450_Final_Preview.gif"
+             alt="Franka Vision-Guided Fine Manipulation"
+             class="card-gif"
+             style="object-position: left; transform: scale(1);">
+      
+    
+    
+    
+    <div class="card-overlay">
+      <span class="view-project-text">View Project</span>
+    </div>
+    
+  </div>
+
+  <!-- CONTENT SECOND -->
+  <div class="card-content">
+    <h3 class="card-title">Franka Vision-Guided Fine Manipulation</h3>
+    
+    <p class="card-subtitle">Unconstrained millimeter Bogie Alignment </p>
+    
+    <div class="card-tags">
+      
+        <span class="tag">ROS 2</span>
+      
+        <span class="tag">Python</span>
+      
+        <span class="tag">Franka</span>
+      
+    </div>
+  </div>
+</a>
+  
+</div>
+
+          
+        
+          
+            
+
+<div class="project-card">
+  
+  <a href="/projects/JackInTheBox/" class="card-link">
+  <!-- IMAGE FIRST -->
+  <div class="card-image-container">
+    
+      <!-- Standard single view -->
+      
+        <video autoplay loop muted playsinline class="card-gif"
+               style="object-position: center bottom; transform: scale(1.5);">
+          <source src="/assets/images/projects/jackinthebox/JackInTheBox.mp4" type="video/mp4">
+        </video>
+      
+    
+    
+    
+    <div class="card-overlay">
+      <span class="view-project-text">View Project</span>
+    </div>
+    
+  </div>
+
+  <!-- CONTENT SECOND -->
+  <div class="card-content">
+    <h3 class="card-title">Impact Dynamics 2D Dice Simulation</h3>
+    
+    <p class="card-subtitle">Collision Simulation with Lagrangian Mechanics</p>
+    
+    <div class="card-tags">
+      
+        <span class="tag">Dynamics</span>
+      
+        <span class="tag">Python</span>
+      
+        <span class="tag">Simulation</span>
+      
+    </div>
+  </div>
+</a>
+  
+</div>
+
+          
+        
+          
+            
+
+<div class="project-card">
+  
+  <a href="/projects/GraspNet/" class="card-link">
+  <!-- IMAGE FIRST -->
+  <div class="card-image-container">
+    
+      <!-- Standard single view -->
+      
+        <img src="/assets/images/projects/graspnet/shoe.gif"
+             alt="Grasp-O-Matic"
+             class="card-gif"
+             style="object-position: center; transform: scale(1);">
+      
+    
+    
+    
+    <div class="card-overlay">
+      <span class="view-project-text">View Project</span>
+    </div>
+    
+  </div>
+
+  <!-- CONTENT SECOND -->
+  <div class="card-content">
+    <h3 class="card-title">Grasp-O-Matic</h3>
+    
+    <p class="card-subtitle">RGB-D 6D Grasp Pose for Unknown Objects</p>
+    
+    <div class="card-tags">
+      
+        <span class="tag">SAM 2</span>
+      
+        <span class="tag">Foundation Models</span>
+      
+        <span class="tag">Grasp Net</span>
+      
+    </div>
+  </div>
+</a>
+  
+</div>
+
+          
+        
+          
+            
+
+<div class="project-card">
+  
+  <a href="/projects/BassBot/" class="card-link">
+  <!-- IMAGE FIRST -->
+  <div class="card-image-container">
+    
+      <!-- Split view: full left, top/bottom right -->
+      <div class="split-preview">
+        <div class="split-left">
+          
+            <video autoplay loop muted playsinline class="card-gif">
+              <source src="/assets/images/projects/bassbot/BassGuitar.mp4" type="video/mp4">
+            </video>
+          
+        </div>
+        <div class="split-right">
+          <div class="split-right-top">
+            
+              <video autoplay loop muted playsinline class="card-gif">
+                <source src="/assets/images/projects/bassbot/BassGuitar.mp4" type="video/mp4">
+              </video>
+            
+          </div>
+          <div class="split-right-bottom">
+            
+              <video autoplay loop muted playsinline class="card-gif">
+                <source src="/assets/images/projects/bassbot/BassGuitar.mp4" type="video/mp4">
+              </video>
+            
+          </div>
+        </div>
+      </div>
+    
+    
+    
+    <div class="card-overlay">
+      <span class="view-project-text">View Project</span>
+    </div>
+    
+  </div>
+
+  <!-- CONTENT SECOND -->
+  <div class="card-content">
+    <h3 class="card-title">BassBot: Self-Playing Bass Guitar</h3>
+    
+    <div class="card-tags">
+      
+        <span class="tag">Python</span>
+      
+        <span class="tag">CAD</span>
+      
+        <span class="tag">Embedded Systems</span>
+      
+        <span class="tag">Robotics</span>
+      
+    </div>
+  </div>
+</a>
+  
+</div>
+
+          
+        
+          
+            
+
+<div class="project-card">
+  
+  <a href="/projects/GPMARS/" class="card-link">
+  <!-- IMAGE FIRST -->
+  <div class="card-image-container">
+    
+      <!-- Standard single view -->
+      
+        <video autoplay loop muted playsinline class="card-gif"
+               style="object-position: center; transform: scale(1);">
+          <source src="/assets/images/projects/gpmars/MultiAgentResearch.mp4" type="video/mp4">
+        </video>
+      
+    
+    
+    
+    <div class="card-overlay">
+      <span class="view-project-text">View Project</span>
+    </div>
+    
+  </div>
+
+  <!-- CONTENT SECOND -->
+  <div class="card-content">
+    <h3 class="card-title">Multi-Agent Robotic System Validation</h3>
+    
+    <div class="card-tags">
+      
+        <span class="tag">ROS</span>
+      
+        <span class="tag">Python/C++</span>
+      
+        <span class="tag">Embedded Systems</span>
+      
+    </div>
+  </div>
+</a>
+  
+</div>
+
+          
+        
+          
+            
+
+<div class="project-card">
+  
+  <a href="/projects/Peloton/" class="card-link">
+  <!-- IMAGE FIRST -->
+  <div class="card-image-container">
+    
+      <!-- Standard single view -->
+      
+        <video autoplay loop muted playsinline class="card-gif"
+               style="object-position: center; transform: scale(1);">
+          <source src="/assets/images/projects/peloton/PelotonRobotVideo.mp4" type="video/mp4">
+        </video>
+      
+    
+    
+    
+    <div class="card-overlay">
+      <span class="view-project-text">View Project</span>
+    </div>
+    
+  </div>
+
+  <!-- CONTENT SECOND -->
+  <div class="card-content">
+    <h3 class="card-title">Multi-Robot Collaborative Restocking</h3>
+    
+    <div class="card-tags">
+      
+        <span class="tag">FANUC</span>
+      
+        <span class="tag">MIR</span>
+      
+        <span class="tag">PLC</span>
+      
+        <span class="tag">HMI</span>
+      
+    </div>
+  </div>
+</a>
+  
+</div>
+
+          
+        
+          
+            
+
+<div class="project-card">
+  
+  <a href="/projects/FirstRobotics/" class="card-link">
+  <!-- IMAGE FIRST -->
+  <div class="card-image-container">
+    
+      <!-- Standard single view -->
+      
+        <video autoplay loop muted playsinline class="card-gif"
+               style="object-position: center; transform: scale(1);">
+          <source src="/assets/images/projects/firstrobotics/Swerve.mp4" type="video/mp4">
+        </video>
+      
+    
+    
+    
+    <div class="card-overlay">
+      <span class="view-project-text">View Project</span>
+    </div>
+    
+  </div>
+
+  <!-- CONTENT SECOND -->
+  <div class="card-content">
+    <h3 class="card-title">FIRST Robotics Competition</h3>
+    
+    <p class="card-subtitle">Lead Programmer | Team 5152 | 4 Years</p>
+    
+    <div class="card-tags">
+      
+        <span class="tag">Controls</span>
+      
+        <span class="tag">Java</span>
+      
+        <span class="tag">LabVIEW</span>
+      
+    </div>
+  </div>
+</a>
+  
+</div>
+
+          
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section (combines bio + contact) -->
+  <section id="about" class="about-section">
+    <div class="container">
+      <h2>About</h2>
+      <div class="about-content">
+        <div class="about-photo">
+          <img src="/assets/images/profile.jpg" alt="Andnet DeBoer" class="profile-image">
+        </div>
+        <div class="about-text">
+        <p>
+          I'm a full-stack roboticist and graduate student at Northwestern University 
+          focused on mobile manipulation, imitation learning, and multimodal sensing. I hold dual degrees 
+          in Electrical Engineering (B.S.) and Computer Science (B.A.) from Hope College, with additional 
+          studies in artificial intelligence in Singapore and engineering mechanics in Germany.
+        </p>
+        <p>
+          My experience includes robotics research, medical device R&D, and simulation for manufacturing robotics. 
+          Currently I am working on assistive mobile manipulation and imitation learning.
+        </p>
+                  
+          <!-- Contact info integrated naturally -->
+          <div class="contact-info">
+            <a href="https://www.linkedin.com/in/andnetdeboer/" target="_blank" rel="noopener noreferrer" class="contact-icon-link" aria-label="LinkedIn">
+              <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+              </svg>
+            </a>
+            
+            <a href="https://github.com/andnet-deboer" target="_blank" rel="noopener noreferrer" class="contact-icon-link" aria-label="GitHub">
+              <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+              </svg>
+            </a>
+            
+            <div class="email-contact">
+              <span id="email-text" class="email-text">deboerandnet@gmail.com</span>
+              <button id="copy-email-btn" class="copy-icon-btn" aria-label="Copy email to clipboard">
+                <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- VISITOR MAP SECTION (commented out)
+<div class="visitor-map-section">
+  <p class="visitor-map-label">Site Visitors</p>
+  <a href="https://mapmyvisitors.com/web/1c53i" title="Visit tracker" class="visitor-map-link">
+    <img src="https://mapmyvisitors.com/map.png?cl=000000&w=400&t=n&d=bTSyNuGn38AoOOhwBS1NL_UJF26NbR3bhmOet92JUcE&co=ffffff" alt="Visitor map" />
+  </a>
+  <div class="visitor-stats-row">
+    <div class="visitor-stat">
+      <span class="visitor-stat-value" id="gc-total">—</span>
+      <span class="visitor-stat-label">Total Views</span>
+    </div>
+    <div class="visitor-stat-divider"></div>
+    <div class="visitor-stat">
+      <span class="visitor-stat-value" id="gc-unique">—</span>
+      <span class="visitor-stat-label">Unique Visitors</span>
+    </div>
+  </div>
+</div>
+
+<script>
+fetch('https://andnetdeboer.goatcounter.com/counter//.json')
+  .then(function(r) { return r.json(); })
+  .then(function(d) {
+    if (d.count)        document.getElementById('gc-total').textContent  = d.count;
+    if (d.count_unique) document.getElementById('gc-unique').textContent = d.count_unique;
+  })
+  .catch(function() {});
+</script>
+-->
+  </main>
+  
+  <footer class="site-footer">
+  <div class="footer-content">
+    <p>&copy; 2026 Andnet DeBoer. All rights reserved.</p>
+    <p id="site-credit" style="margin-top: 0.5rem;"></p>
+  </div>
+</footer>
+
+<script>
+(function() {
+  const isOriginal = /andnet-deboer\.github\.io|andnetdeboer\.com/.test(window.location.hostname);
+  document.getElementById('site-credit').innerHTML = isOriginal 
+    ? 'Site design inspired by <a href="https://www.matthewtancik.com/nerf" target="_blank" rel="noopener noreferrer">NeRF</a>'
+    : 'Website template from <a href="https://andnet-deboer.github.io/" target="_blank" rel="noopener noreferrer">Andnet DeBoer</a>';
+})();
+</script>
+  
+  <!-- Main JavaScript -->
+  <script src="/assets/js/main.js"></script>
+</body>
+</html>
