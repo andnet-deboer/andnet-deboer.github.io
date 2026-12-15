@@ -217,14 +217,14 @@ Baxter stacks two crates bimanually. Grasping one rigid crate with both grippers
 <div style="display:flex;flex-wrap:wrap;gap:2.5rem;align-items:flex-start;margin:0 0 2rem;">
 <div style="flex:1 1 300px;min-width:0;" markdown="1">
 
-In this round 2 episode, the policy starts on its own, the operator takes over early for about seven seconds, and the policy finishes the rest. This is repeated across multiple rounds.
+In each round, the policy runs on its own and the operator takes over with the cuff when it starts to fail. The next round trains on those corrections.
 
 <div class="ix-player" id="crate-player" data-default="2/1"><video muted playsinline loop preload="metadata" poster="/assets/images/projects/bringbackbaxter/crate-player-poster.jpg" aria-label="Overhead camera of the selected crate episode."></video><span class="ix-player-tag">policy</span></div>
 <div class="ix-player-bar"><span class="ix-player-cap">Round 2<span class="ix-sep"></span>Episode 1</span><button type="button" class="ix-step ix-prev" aria-label="Previous episode"></button><button type="button" class="ix-step ix-next" aria-label="Next episode"></button><button type="button" class="ix-speed" data-rate="1" aria-pressed="false" aria-label="Real speed">1&times;</button><button type="button" class="ix-speed" data-rate="2" aria-pressed="true" aria-label="Twice real speed">2&times;</button></div>
 
-Round 1 had 20 corrected episodes and each later round had 10, each trained on the corrections from the round before. The operator's share of control fell from 65% in round 1 to 12% in round 3 and stayed there in round 4. Interventions also moved later in the task. The policy completed about one of the eight steps on its own in round 1, and about six by round 4.
+For stacking crates, 20 corrected episodes were first collected, requiring significant intervention, 65% of the time. Each later round had 10 episodes. Over three rounds, intervention fell more than fivefold to&nbsp;12%. Interventions also came later in&nbsp;the&nbsp;task.
 
-The timeline shows who controlled the arms at each moment of every episode, grey for the policy and red for the operator. It measures control, not task success. Click a row to play that episode from that point.
+The timeline shows who controlled the arms in each episode, grey for the policy and red for the operator. Click a row to play&nbsp;that&nbsp;episode.
 
 </div>
 <div style="flex:1 1 420px;max-width:480px;min-width:0;">
@@ -234,7 +234,7 @@ The timeline shows who controlled the arms at each moment of every episode, grey
 
 <div style="margin:2.5rem 0 1rem;padding-top:0.6rem;border-top:1px solid #d0d0d0;font-size:1.1rem;font-weight:600;color:#111;">Rollout</div>
 
-In this round 4 run the policy moves the crate on its own: both arms lift it together, line it up over the other stack and set it down. The overhead camera is on the left and the two wrist cameras on the right, and the inset shows the top crate going down.
+An example rollout after four rounds of corrections. Over these rounds, stacking success went from 0% to&nbsp;40%.
 
 <div style="display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center;margin:1.5rem 0 2rem;">
 <div style="flex:1.3 1 380px;min-width:0;display:flex;gap:0.4rem;">
@@ -247,7 +247,7 @@ In this round 4 run the policy moves the crate on its own: both arms lift it tog
 ### Sweeping
 {: style="border-bottom:1px solid #d0d0d0;padding-bottom:0.6rem;"}
 
-The sweeping task is to brush the cubes into the dustpan and empty the pan into the bin. The base policy got the cubes into the pan in 2 of 10 trials and finished once. After one round of corrections it got them into the pan every time and finished 6 of 10.
+The sweeping task is to brush the cubes into the dustpan and empty the pan into the bin. The base policy got the cubes into the pan in 2 of 10 trials and completed the task only once. After one round of corrections, it got them into the pan every time and completed the task in 6 of 10&nbsp;trials.
 
 <div style="display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:1.5rem;margin:2rem auto;">
 <figure style="flex:1 1 300px;max-width:420px;min-width:0;margin:0;">
@@ -265,7 +265,7 @@ The sweeping task is to brush the cubes into the dustpan and empty the pan into 
 <div style="display:flex;flex-wrap:wrap;gap:2rem;align-items:center;margin:1rem 0 1.5rem;">
 <div style="flex:1 1 280px;min-width:0;" markdown="1">
 
-Swapping Brush Set A for Brush Set B, a dustpan and brush the policy never saw, left the round 1 policy at 1/10 successes. One round of 10 correction episodes raised success from 10% to 70% (1/10 to 7/10).
+Can one round of corrections teach the policy something new without forgetting what it already learned? To test this, I swapped Brush Set A for Brush Set B, which the policy had never seen. The round 1 policy succeeded in 1 of 10 trials. After one round of 10 corrections, it succeeded in 7 of 10. Importantly, it did not lose performance on Brush Set A, still succeeding in 6 of 10, the same as&nbsp;round&nbsp;1.
 
 </div>
 <div style="flex:0 1 420px;min-width:0;"><img src="/assets/images/projects/bringbackbaxter/figures/brush_swap.jpg" alt="Baxter holding Brush Set A, the blue dustpan and brush, and the same robot holding Brush Set B, a grey dustpan and a different brush." style="width:100%;max-width:420px;height:auto;display:block;margin:0 auto;border:none;box-shadow:none;"><div style="display:flex;max-width:420px;margin:0.4rem auto 0;font-weight:bold;font-size:0.9rem;"><div style="flex:553 1 0;text-align:center;">Brush Set A</div><div style="flex:90 1 0;"></div><div style="flex:588 1 0;text-align:center;">Brush Set B</div></div></div>
@@ -273,7 +273,7 @@ Swapping Brush Set A for Brush Set B, a dustpan and brush the policy never saw, 
 
 <div style="margin:2.5rem 0 1rem;padding-top:0.6rem;border-top:1px solid #d0d0d0;font-size:1.1rem;font-weight:600;color:#111;">Corrections</div>
 
-The ten correction episodes added up to 3 minutes of human driving over 14 minutes of robot time, and training on them took 20 minutes. Within the episodes, the policy drove 61% of the time. In episode 3, shown first, the policy sweeps the cubes into the pan on its own, then a person takes both arms to lift the pan and empty it into the bin. Click a row in the timeline to play that episode.
+The ten correction episodes took 2.6 minutes of operator intervention and 20 minutes of training. In episode 3, shown first, the policy sweeps the cubes into the pan on its own, then the operator takes both arms to lift the pan and empty it into the bin. Click a row in the timeline to play that episode.
 
 <div style="display:flex;flex-wrap:wrap;gap:2rem;align-items:center;justify-content:center;margin:1.5rem 0 2rem;">
 <div style="flex:1 1 320px;max-width:420px;min-width:0;">
@@ -302,12 +302,11 @@ The ten correction episodes added up to 3 minutes of human driving over 14 minut
 </figure>
 </div>
 
-Back on Brush Set A, the round 2 policy still finished 6 of 10, the same as round 1. In this test, learning the new set did not cost the old one.
-
+{% comment %}
 #### Adapting to Real Trash
 
 <!-- TODO: run the real-trash round, then replace the placeholders with the eval clips and results. -->
-Real trash is the next test. The round 2 policy got trash into the pan once in 10 trials and never finished. A third round of corrections on real trash comes next.
+The cubes are all the same size and slide easily, but real trash varies in shape, size and weight. The round 2 policy, trained only on cubes, got real trash into the pan in 1 of 10 trials and never completed the task. I collected a third round of corrections on real trash, and the updated policy is being&nbsp;evaluated.
 
 <div style="display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:1.5rem;margin:2rem auto;">
 <figure style="flex:1 1 300px;max-width:420px;min-width:0;margin:0;">
@@ -320,9 +319,10 @@ Real trash is the next test. The round 2 policy got trash into the pan once in 1
 </figure>
 </div>
 
+{% endcomment %}
 ## Limitations and Future Work
 
-Each condition was evaluated with a limited number of trials, so the results need to be confirmed with more trials. A more thorough evaluation of replay mixtures on real robot rollouts is also needed, and the method should be tested on more tasks. Next, I aim to reproduce these results on Sawyer.
+These initial results show a promising direction. However, each condition had only 10 to 20 trials, and a larger set of trials is needed. A larger sweep of replay mixtures should also be run across several tasks. Next, I aim to reproduce these results&nbsp;on&nbsp;Sawyer.
 
 ## References
 
