@@ -207,7 +207,7 @@ Continual updates were tested on two more difficult bimanual tasks, stacking cra
 Baxter stacks two crates bimanually. Grasping one rigid crate with both grippers closes a kinematic chain, so relative pose error between the arms creates internal forces, which Baxter's series elastic actuators absorb compliantly. Each placement then requires precise alignment for a peg-in-slot insertion.
 
 </div>
-<div class="tv-col"><div class="tv-vid"><video src="/assets/images/projects/bringbackbaxter/crate_closeup.mp4?v=4" poster="/assets/images/projects/bringbackbaxter/crate_closeup.jpg?v=4" autoplay loop muted playsinline preload="metadata" aria-label="Side view of Baxter lowering a crate onto the stack so its pegs line up."></video></div></div>
+<div class="tv-col"><div class="tv-vid"><video src="/assets/images/projects/bringbackbaxter/crate_closeup.mp4?v=4" poster="/assets/images/projects/bringbackbaxter/crate_closeup.jpg?v=4" autoplay loop muted playsinline preload="metadata" aria-label="Side view of Baxter lowering a crate onto the stack so its pegs line up."></video><span style="position:absolute;right:6px;bottom:4px;color:#fff;font:700 0.85rem/1 Arial,Helvetica,sans-serif;text-shadow:0 0 2px rgba(0,0,0,0.6);pointer-events:none;">1x</span></div></div>
 </div>
 
 <!-- TODO: Pepsi box clip, demos/corrections used, success rate. -->
@@ -232,7 +232,7 @@ The timeline shows who controlled the arms in each episode, grey for the policy 
 </div>
 </div>
 
-<div style="margin:2.5rem 0 1rem;padding-top:0.6rem;border-top:1px solid #d0d0d0;font-size:1.1rem;font-weight:600;color:#111;">Rollout</div>
+<div style="margin:2.5rem 0 1rem;padding-top:0.6rem;border-top:1px solid #d0d0d0;font-size:1.1rem;font-weight:600;color:#111;">Fully Autonomous Stacking</div>
 
 An example rollout after four rounds of corrections. Over these rounds, stacking success went from 0% to&nbsp;40%.
 
